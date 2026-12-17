@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TIFO — The crowd sets the price</title>
+<meta name="description" content="TIFO is a concept live fan exchange for football clubs. Every match moves the price." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-top mono"><span>TIFO / FAN EXCHANGE</span><span>WARM-UP</span></div>
+  <div class="loader-count"><span id="loaderNum">00</span><span class="loader-prime">′</span></div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-bottom mono"><span>Inflating the ball</span><span>Floodlights on</span></div>
+</div>
+
+<!-- ============ WEBGL ============ -->
+<canvas id="webgl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hud">
+  <div class="hud-progress"><span id="hudProgress"></span></div>
+  <a href="#hero" class="logo" data-scroll>
+    <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 9 L29 15.5 L25.5 26 H14.5 L11 15.5 Z" fill="currentColor"/></svg>
+    <span>TIFO</span>
+  </a>
+  <nav class="nav mono">
+    <a href="#manifesto" data-scroll><i>08′</i>Manifesto</a>
+    <a href="#index" data-scroll><i>17′</i>Index</a>
+    <a href="#products" data-scroll><i>26′</i>Products</a>
+    <a href="#terminal" data-scroll><i>35′</i>Terminal</a>
+    <a href="#replay" data-scroll><i>67′</i>Replay</a>
+    <a href="#market" data-scroll><i>79′</i>Market</a>
+  </nav>
+  <div class="hud-clock mono"><span class="dot live"></span><span id="clock">00′</span></div>
+  <a href="#signup" class="btn btn-sm btn-primary" data-scroll>Early access</a>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO 00′ ============ -->
+  <section class="hero" id="hero" data-min="0">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow mono reveal-up"><span class="dot live"></span>Markets open · Matchday 17 · Season 26/27</div>
+        <h1 class="hero-title">
+          <span class="line"><span class="li">The crowd</span></span>
+          <span class="line"><span class="li">sets the</span></span>
+          <span class="line"><span class="li"><em>price.</em></span></span>
+        </h1>
+        <p class="hero-sub reveal-up">TIFO is a live exchange for football clubs. Back the team you love, watch it reprice every minute of the match, and cash out when the moment is right — no bookmaker, no odds, just the game.</p>
+        <div class="hero-cta reveal-up">
+          <a class="btn btn-primary magnetic" href="#signup" data-scroll>Claim early access <b>→</b></a>
+          <a class="btn btn-ghost magnetic" href="#index" data-scroll>How pricing works</a>
+        </div>
+      </div>
+
+      <aside class="live-card glass reveal-up" aria-label="Live price">
+        <div class="lc-head">
+          <div class="crest" style="--c1:#2b4bff;--c2:#3ee8ff">HC</div>
+          <div>
+            <strong>Harbor City FC</strong>
+            <span class="mono mute">HCF · North Division</span>
+          </div>
+          <span class="pill mono"><span class="dot live"></span>LIVE 63′</span>
+        </div>
+        <div class="lc-price">
+          <span class="mono big" id="lcPrice">212.40</span>
+          <span class="mono chg up" id="lcChg">+3.12%</span>
+        </div>
+        <canvas class="lc-spark" id="lcSpark"></canvas>
+        <div class="lc-foot mono">
+          <span>HCF 2 — 1 SMT</span><span>Vol 1.84M</span><span>Holders 41,203</span>
+        </div>
+      </aside>
+    </div>
+    <div class="scroll-cue mono"><span>Scroll for kick-off</span><span class="cue-line"></span></div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-label="Club tickers">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ============ MANIFESTO 08′ ============ -->
+  <section class="manifesto" id="manifesto" data-min="8">
+    <div class="wrap manifesto-grid">
+      <div class="ghost-col"></div>
+      <div>
+        <div class="tag mono"><span>08′</span> Manifesto</div>
+        <p class="manifesto-text" data-words>A club is worth more than ninety minutes of noise. It is history, form, a squad, and a stadium full of people who never stop believing. TIFO turns all of that into one honest number — and lets the people who care most own a piece of it.</p>
+        <div class="stats">
+          <div class="stat"><span class="stat-num"><b data-count="12">0</b></span><span class="mono mute">clubs listed at launch</span></div>
+          <div class="stat"><span class="stat-num"><b data-count="90">0</b>′</span><span class="mono mute">of live repricing</span></div>
+          <div class="stat"><span class="stat-num"><b data-count="0">0</b>%</span><span class="mono mute">house edge. Ever.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INDEX 17′ ============ -->
+  <section class="index" id="index" data-min="17">
+    <div class="wrap index-grid">
+      <div>
+        <div class="tag mono"><span>17′</span> The TIFO Index</div>
+        <h2 class="h2" data-split>Six signals.<br/>One number.</h2>
+        <p class="lead">Every club price is a weighted blend of what happens on the pitch and what happens in the stands. Weights are public, versioned and audited every season.</p>
+        <ul class="signals">
+          <li><span class="mono s-k">01</span><span class="s-n">Results</span><span class="s-bar"><i style="--w:30%"></i></span><span class="mono s-v" data-count="30">0</span></li>
+          <li><span class="mono s-k">02</span><span class="s-n">Live momentum</span><span class="s-bar"><i style="--w:20%"></i></span><span class="mono s-v" data-count="20">0</span></li>
+          <li><span class="mono s-k">03</span><span class="s-n">xG trend</span><span class="s-bar"><i style="--w:16%"></i></span><span class="mono s-v" data-count="16">0</span></li>
+          <li><span class="mono s-k">04</span><span class="s-n">Squad value</span><span class="s-bar"><i style="--w:14%"></i></span><span class="mono s-v" data-count="14">0</span></li>
+          <li><span class="mono s-k">05</span><span class="s-n">Table position</span><span class="s-bar"><i style="--w:12%"></i></span><span class="mono s-v" data-count="12">0</span></li>
+          <li><span class="mono s-k">06</span><span class="s-n">Fan sentiment</span><span class="s-bar"><i style="--w:8%"></i></span><span class="mono s-v" data-count="8">0</span></li>
+        </ul>
+      </div>
+      <div class="index-visual">
+        <div class="formula mono">P<sub>club</sub> = Σ w<sub>i</sub> · s<sub>i</sub>(t)</div>
+        <div class="orbit-label mono" style="--x:8%;--y:18%">RESULTS ·30</div>
+        <div class="orbit-label mono" style="--x:78%;--y:12%">MOMENTUM ·20</div>
+        <div class="orbit-label mono" style="--x:88%;--y:58%">xG ·16</div>
+        <div class="orbit-label mono" style="--x:62%;--y:88%">SQUAD ·14</div>
+        <div class="orbit-label mono" style="--x:4%;--y:76%">TABLE ·12</div>
+        <div class="orbit-label mono" style="--x:-4%;--y:46%">FANS ·08</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS 26′ ============ -->
+  <section class="products" id="products" data-min="26">
+    <div class="wrap">
+      <div class="tag mono"><span>26′</span> Products</div>
+      <h2 class="h2" data-split>Four ways<br/>onto the pitch.</h2>
+      <div class="cards">
+        <article class="card tilt">
+          <div class="card-glare"></div>
+          <div class="card-top mono"><span>01</span><span>Core</span></div>
+          <div class="card-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M24 4v40M4 24h40"/></svg></div>
+          <h3>Club Units</h3>
+          <p>Own fractions of any listed club. Priced live by the Index, tradable around the clock.</p>
+          <ul class="mono"><li>From 1.00 unit</li><li>Instant settlement</li><li>Season dividends</li></ul>
+        </article>
+        <article class="card tilt">
+          <div class="card-glare"></div>
+          <div class="card-top mono"><span>02</span><span>Live</span></div>
+          <div class="card-icon"><svg viewBox="0 0 48 48"><path d="M4 34 L16 22 L24 28 L36 12 L44 18"/><circle cx="36" cy="12" r="3"/></svg></div>
+          <h3>Match Mode</h3>
+          <p>A minute-by-minute market that opens at kick-off and settles at the final whistle.</p>
+          <ul class="mono"><li>90′ live pricing</li><li>Event-driven moves</li><li>Auto cash-out</li></ul>
+        </article>
+        <article class="card tilt">
+          <div class="card-glare"></div>
+          <div class="card-top mono"><span>03</span><span>Long</span></div>
+          <div class="card-icon"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="30" rx="3"/><path d="M6 18h36M15 6v8M33 6v8"/></svg></div>
+          <h3>Season Pass</h3>
+          <p>Lock in a position for the whole campaign and earn a bonus tied to where your club finishes.</p>
+          <ul class="mono"><li>38 matchdays</li><li>Finish-line bonus</li><li>No mid-season fees</li></ul>
+        </article>
+        <article class="card tilt">
+          <div class="card-glare"></div>
+          <div class="card-top mono"><span>04</span><span>Voice</span></div>
+          <div class="card-icon"><svg viewBox="0 0 48 48"><path d="M8 20h8l12-10v28L16 28H8z"/><path d="M34 16c3 2 4 5 4 8s-1 6-4 8"/></svg></div>
+          <h3>Fan Council</h3>
+          <p>Holders vote on kit colours, matchday music and charity partners. Your units, your voice.</p>
+          <ul class="mono"><li>1 unit = 1 vote</li><li>Monthly ballots</li><li>Club-backed results</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TERMINAL 35′ ============ -->
+  <section class="terminal" id="terminal" data-min="35">
+    <div class="wrap">
+      <div class="center-head">
+        <div class="tag mono"><span>35′</span> The Terminal</div>
+        <h2 class="h2" data-split>Every move,<br/>on the record.</h2>
+      </div>
+
+      <div class="term glass" id="term">
+        <div class="term-bar mono">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>tifo.exchange / terminal</span>
+          <span class="mute">latency 18ms</span>
+        </div>
+        <div class="term-body">
+          <aside class="term-watch">
+            <div class="term-label mono">Watchlist</div>
+            <ul id="watchList" class="mono"></ul>
+          </aside>
+          <div class="term-main">
+            <div class="term-head">
+              <div class="crest" style="--c1:#2b4bff;--c2:#3ee8ff">HC</div>
+              <div><strong>Harbor City FC</strong><span class="mono mute"> HCF</span></div>
+              <div class="term-price mono"><span id="tPrice">212.40</span><span id="tChg" class="chg up">+3.12%</span></div>
+              <div class="tf mono"><button>1M</button><button class="on">LIVE</button><button>1D</button><button>1W</button><button>SZN</button></div>
+            </div>
+            <canvas id="termChart"></canvas>
+            <div class="term-fixtures mono">
+              <div><span class="mute">NOW</span> HCF 2 — 1 SMT <b class="up">63′</b></div>
+              <div><span class="mute">SAT</span> NGR — VMU <b>18:30</b></div>
+              <div><span class="mute">SUN</span> KPK — LMA <b>16:00</b></div>
+            </div>
+          </div>
+          <aside class="term-order">
+            <div class="seg mono"><button class="on" data-side="buy">Buy</button><button data-side="sell">Sell</button></div>
+            <label class="mono mute">Units</label>
+            <div class="field mono"><input id="ordUnits" type="number" value="25" min="1" /><span>HCF</span></div>
+            <input type="range" id="ordRange" min="1" max="200" value="25" />
+            <div class="ord-row mono"><span class="mute">Price</span><span id="ordPrice">212.40</span></div>
+            <div class="ord-row mono"><span class="mute">Fee</span><span>0.00</span></div>
+            <div class="ord-row mono total"><span>Total</span><span id="ordTotal">5,310.00</span></div>
+            <button class="btn btn-primary btn-block" id="ordBtn">Place buy order</button>
+            <div class="term-label mono">Order book</div>
+            <div class="book mono" id="book"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLOODLIGHTS 45′ (horizontal) ============ -->
+  <section class="flood" id="floodlights" data-min="45">
+    <div class="flood-head wrap">
+      <div class="tag mono"><span>45′</span> Half-time</div>
+      <h2 class="h2">Under the<br/>floodlights.</h2>
+    </div>
+    <div class="hz-track" id="hzTrack">
+      <div class="hz-panel p1"><div class="art"><i class="beam b1"></i><i class="beam b2"></i><i class="pitch"></i><i class="crowd"></i></div><div class="hz-cap"><span class="mono">45+1′</span><h3>The stands go quiet.</h3><p>Fifteen minutes. Forty thousand phones. One price frozen mid-air.</p></div></div>
+      <div class="hz-panel p2"><div class="art"><i class="beam b1"></i><i class="beam b2"></i><i class="pitch"></i><i class="crowd"></i></div><div class="hz-cap"><span class="mono">45+6′</span><h3>Then the tifo rises.</h3><p>A banner the size of a stand. Sentiment ticks up before a ball is kicked.</p></div></div>
+      <div class="hz-panel p3"><div class="art"><i class="beam b1"></i><i class="beam b2"></i><i class="pitch"></i><i class="crowd"></i></div><div class="hz-cap"><span class="mono">45+12′</span><h3>The dressing room talks.</h3><p>Team news drops. Momentum resets. The book reloads in eighteen milliseconds.</p></div></div>
+      <div class="hz-panel p4"><div class="art"><i class="beam b1"></i><i class="beam b2"></i><i class="pitch"></i><i class="crowd"></i></div><div class="hz-cap"><span class="mono">46′</span><h3>And the market breathes again.</h3><p>Second half. Same pitch. Every touch on the record.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE 58′ ============ -->
+  <section class="compare" id="compare" data-min="58">
+    <div class="wrap">
+      <div class="tag mono"><span>58′</span> Head to head</div>
+      <h2 class="h2" data-split>A market,<br/>not a betting slip.</h2>
+      <div class="table glass">
+        <div class="tr th mono"><span></span><span class="us">TIFO</span><span>Typical sportsbook</span></div>
+        <div class="tr"><span>Who sets the price</span><span class="us"><b class="ok">●</b> Fans and the Index</span><span><b class="no">●</b> The house</span></div>
+        <div class="tr"><span>House edge</span><span class="us"><b class="ok">●</b> 0%</span><span><b class="no">●</b> 5–10% built into odds</span></div>
+        <div class="tr"><span>Exit any time</span><span class="us"><b class="ok">●</b> Yes, at live price</span><span><b class="no">●</b> Cash-out at a discount</span></div>
+        <div class="tr"><span>Long-term ownership</span><span class="us"><b class="ok">●</b> Units held all season</span><span><b class="no">●</b> Settles once, then gone</span></div>
+        <div class="tr"><span>Say in the club</span><span class="us"><b class="ok">●</b> Fan Council votes</span><span><b class="no">●</b> None</span></div>
+        <div class="tr"><span>Pricing method</span><span class="us"><b class="ok">●</b> Public, audited weights</span><span><b class="no">●</b> Proprietary</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPLAY 67′ ============ -->
+  <section class="replay" id="replay" data-min="67">
+    <div class="wrap">
+      <div class="center-head">
+        <div class="tag mono"><span>67′</span> Match replay</div>
+        <h2 class="h2" data-split>Watch a match<br/>move a price.</h2>
+      </div>
+      <div class="rp glass">
+        <div class="rp-top">
+          <div class="rp-score">
+            <div class="crest" style="--c1:#2b4bff;--c2:#3ee8ff">HC</div>
+            <span class="mono rp-goals" id="rpScore">0 — 0</span>
+            <div class="crest" style="--c1:#ff2e88;--c2:#ffb03a">SM</div>
+          </div>
+          <div class="rp-stats mono">
+            <div><span class="mute">Minute</span><b id="rpMin">0′</b></div>
+            <div><span class="mute">HCF price</span><b id="rpPrice">200.00</b></div>
+            <div><span class="mute">Change</span><b id="rpChg" class="up">+0.00%</b></div>
+          </div>
+          <button class="btn btn-primary" id="rpPlay"><span id="rpPlayTxt">▶ Play match</span></button>
+        </div>
+        <canvas id="rpChart"></canvas>
+        <input type="range" id="rpRange" min="0" max="93" step="0.1" value="0" aria-label="Match minute" />
+        <div class="rp-events mono" id="rpEvents"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARKET 79′ ============ -->
+  <section class="market" id="market" data-min="79">
+    <div class="wrap">
+      <div class="tag mono"><span>79′</span> Market</div>
+      <h2 class="h2" data-split>Twelve clubs.<br/>All live.</h2>
+      <div class="mk-tools">
+        <div class="chips mono" id="chips">
+          <button class="on" data-f="all">All</button>
+          <button data-f="North">North</button>
+          <button data-f="South">South</button>
+          <button data-f="Coastal">Coastal</button>
+          <button data-f="watch">★ Watchlist</button>
+        </div>
+        <input class="search mono" id="mkSearch" placeholder="Search club or ticker…" />
+      </div>
+      <div class="mk glass">
+        <div class="mk-row mk-th mono"><span>#</span><span>Club</span><span>Division</span><span>Price</span><span>24h</span><span>7 days</span><span>Volume</span><span></span></div>
+        <div id="mkBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGNUP 90+ ============ -->
+  <section class="signup" id="signup" data-min="90">
+    <div class="wrap signup-grid">
+      <div>
+        <div class="tag mono"><span>90+3′</span> Final whistle</div>
+        <h2 class="h2 h-xl" data-split>Read the game.<br/>Back the club.</h2>
+        <p class="lead">Join the early-access list. The first 10,000 fans get founder pricing and a vote in the first Fan Council ballot.</p>
+        <form class="form" id="form" novalidate>
+          <div class="field-lg">
+            <input type="email" id="email" placeholder="you@email.com" required />
+          </div>
+          <div class="field-lg">
+            <select id="club" required><option value="">Pick your club</option></select>
+          </div>
+          <button class="btn btn-primary btn-lg magnetic" type="submit">Join the list <b>→</b></button>
+          <p class="form-msg mono" id="formMsg"></p>
+        </form>
+        <div class="countdown mono">
+          <span class="mute">Next kick-off in</span>
+          <div class="cd"><b id="cdD">00</b><i>d</i><b id="cdH">00</b><i>h</i><b id="cdM">00</b><i>m</i><b id="cdS">00</b><i>s</i></div>
+        </div>
+      </div>
+      <div class="ghost-col"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="logo"><span>TIFO</span></div><p class="mute">The live fan exchange. A design concept.</p></div>
+      <div class="mono"><b>Product</b><a href="#products" data-scroll>Club Units</a><a href="#products" data-scroll>Match Mode</a><a href="#products" data-scroll>Season Pass</a><a href="#products" data-scroll>Fan Council</a></div>
+      <div class="mono"><b>Explore</b><a href="#index" data-scroll>The Index</a><a href="#terminal" data-scroll>Terminal</a><a href="#replay" data-scroll>Replay</a><a href="#market" data-scroll>Market</a></div>
+      <div class="mono"><b>Type</b><span class="mute">Archivo — headings &amp; body</span><span class="mute">JetBrains Mono — data</span></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">TIFO</div>
+    <div class="foot-legal mono mute"><span>© 2026 TIFO concept. Brand, clubs, prices and data are fictional.</span><a href="#hero" data-scroll>Back to kick-off ↑</a></div>
+  </div>
+</footer>
+
+<!-- ============ LIBS ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/app.js"></script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<!-- ============ 3D SCENE (inline so the page works from file://) ============ -->
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const DPR = Math.min(window.devicePixelRatio, 1.75);
+renderer.setPixelRatio(DPR);
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.85;
+
+const BG = 0x04060c;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.fog = new THREE.FogExp2(BG, 0.035);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 9);
+
+/* ---------- Custom studio environment: cobalt / cyan / magenta softboxes ---------- */
+function buildEnv() {
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16),
+    new THREE.MeshBasicMaterial({ color: 0x060a18, side: THREE.BackSide })));
+  const box = (w, h, color, k, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  box(14, 4, 0xffffff, 1.8, [0, 9, 2], [0, 0, 0]);        // top softbox
+  box(3, 16, 0x3ee8ff, 2.2, [-10, 0, 3], [0, 0, 0]);      // cyan strip
+  box(3, 16, 0xff2e88, 1.6, [10, 1, -3], [0, 0, 0]);      // magenta strip
+  box(18, 6, 0x2b4bff, 1.6, [0, -9, 0], [0, 0, 0]);       // cobalt floor
+  box(6, 3, 0xffffff, 3.0, [4, 3, 10], [0, 0, 0]);        // front key
+  box(4, 4, 0xe4ff3a, 1.2, [-6, 5, -9], [0, 0, 0]);       // floodlight
+  return env;
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(buildEnv(), 0.02).texture;
+
+/* ---------- Truncated-icosahedron ball, one mesh per panel ---------- */
+const R = 1;
+const PHI = (1 + Math.sqrt(5)) / 2;
+const ICO = [[-1,PHI,0],[1,PHI,0],[-1,-PHI,0],[1,-PHI,0],[0,-1,PHI],[0,1,PHI],[0,-1,-PHI],[0,1,-PHI],[PHI,0,-1],[PHI,0,1],[-PHI,0,-1],[-PHI,0,1]]
+  .map(v => new THREE.Vector3(...v));
+const adj = (i, j) => Math.abs(ICO[i].distanceTo(ICO[j]) - 2) < 1e-3;
+const third = (a, b) => ICO[a].clone().lerp(ICO[b], 1 / 3);
+
+const faces = [];
+for (let a = 0; a < 12; a++) {
+  const pts = [];
+  for (let b = 0; b < 12; b++) if (b !== a && adj(a, b)) pts.push(third(a, b));
+  faces.push({ pts, pent: true });
+}
+for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) {
+  if (adj(i, j) && adj(j, k) && adj(i, k)) {
+    faces.push({ pts: [third(i, j), third(j, i), third(j, k), third(k, j), third(k, i), third(i, k)], pent: false });
+  }
+}
+
+function panelGeometry(pts, center) {
+  // order vertices around the centre
+  const c = center.clone().normalize();
+  const u = new THREE.Vector3().crossVectors(c, Math.abs(c.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).normalize();
+  const w = new THREE.Vector3().crossVectors(c, u);
+  const sorted = pts.map(p => p.clone().normalize())
+    .sort((p, q) => Math.atan2(p.dot(w), p.dot(u)) - Math.atan2(q.dot(w), q.dot(u)))
+    .map(p => p.lerp(c, 0.045).normalize()); // seam gap
+
+  const N = 7, pos = [], nor = [], idx = [];
+  const tmp = new THREE.Vector3(), nrm = new THREE.Vector3();
+  for (let s = 0; s < sorted.length; s++) {
+    const A = sorted[s], B = sorted[(s + 1) % sorted.length];
+    const base = pos.length / 3, rowStart = [];
+    let count = 0;
+    for (let a = 0; a <= N; a++) {
+      rowStart.push(count);
+      for (let b = 0; b <= N - a; b++) {
+        const wa = a / N, wb = b / N, wc = 1 - wa - wb;
+        tmp.set(0, 0, 0).addScaledVector(c, wc).addScaledVector(A, wa).addScaledVector(B, wb).normalize();
+        const bulge = 1 + 0.018 * Math.pow(wc, 0.8);
+        pos.push(tmp.x * R * bulge, tmp.y * R * bulge, tmp.z * R * bulge);
+        nrm.copy(tmp).addScaledVector(tmp.clone().sub(c), 0.35).normalize();
+        nor.push(nrm.x, nrm.y, nrm.z);
+        count++;
+      }
+    }
+    for (let a = 0; a < N; a++) {
+      for (let b = 0; b < N - a; b++) {
+        const i0 = base + rowStart[a] + b, i1 = base + rowStart[a] + b + 1, i2 = base + rowStart[a + 1] + b;
+        idx.push(i0, i2, i1);
+        if (b < N - a - 1) { const i3 = base + rowStart[a + 1] + b + 1; idx.push(i1, i2, i3); }
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setIndex(idx);
+  // fix winding so faces point outward
+  const p0 = new THREE.Vector3().fromArray(pos, idx[0] * 3), p1 = new THREE.Vector3().fromArray(pos, idx[1] * 3), p2 = new THREE.Vector3().fromArray(pos, idx[2] * 3);
+  const fn = new THREE.Vector3().crossVectors(p1.clone().sub(p0), p2.clone().sub(p0));
+  if (fn.dot(p0) < 0) { for (let i = 0; i < idx.length; i += 3) { const t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t; } g.setIndex(idx); }
+  return g;
+}
+
+const chrome = new THREE.MeshPhysicalMaterial({ color: 0xe6ebf5, metalness: 1, roughness: 0.13, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.25 });
+const cobalt = new THREE.MeshPhysicalMaterial({ color: 0x1f3bff, metalness: 0.65, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.5, iridescenceIOR: 1.6, envMapIntensity: 1.4, emissive: 0x0a1680, emissiveIntensity: 0.25 });
+
+const root = new THREE.Group();    // scroll-driven position & scale
+const spin = new THREE.Group();    // rotation
+root.add(spin); scene.add(root);
+
+const panels = faces.map((f, i) => {
+  const center = f.pts.reduce((s, p) => s.add(p), new THREE.Vector3()).normalize();
+  const mesh = new THREE.Mesh(panelGeometry(f.pts, center), f.pent ? cobalt : chrome);
+  mesh.userData = {
+    dir: center,
+    dist: 0.45 + Math.random() * 0.85,
+    axis: new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(),
+    rot: (Math.random() - .5) * 1.6,
+    phase: Math.random() * Math.PI * 2,
+  };
+  spin.add(mesh);
+  return mesh;
+});
+
+// glowing core revealed when the ball breaks apart
+const coreMat = new THREE.MeshStandardMaterial({ color: 0x03050b, emissive: 0x1aa8d0, emissiveIntensity: 0, roughness: .35, metalness: .2 });
+const core = new THREE.Mesh(new THREE.SphereGeometry(R * 0.975, 64, 48), coreMat);
+spin.add(core);
+const coreLight = new THREE.PointLight(0x3ee8ff, 0, 6, 1.5);
+spin.add(coreLight);
+
+// orbit rings
+const rings = [];
+[[1.55, 0x3ee8ff, 0.55], [1.85, 0xeef1f6, 0.25], [2.25, 0x2b4bff, 0.45]].forEach(([r, c, o], i) => {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0045, 8, 220),
+    new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false }));
+  m.rotation.set(Math.PI / 2 + (i - 1) * 0.35, i * 0.6, 0);
+  m.userData.base = o;
+  const sat = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 16), new THREE.MeshBasicMaterial({ color: c }));
+  sat.position.x = r; m.add(sat);
+  root.add(m); rings.push(m);
+});
+
+// particles (dust in the floodlights)
+const PCOUNT = innerWidth < 800 ? 700 : 1600;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(PCOUNT * 3), pSeed = new Float32Array(PCOUNT);
+for (let i = 0; i < PCOUNT; i++) {
+  pPos[i * 3] = (Math.random() - .5) * 26;
+  pPos[i * 3 + 1] = (Math.random() - .5) * 16;
+  pPos[i * 3 + 2] = (Math.random() - .5) * 14 - 2;
+  pSeed[i] = Math.random();
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+pGeo.setAttribute('seed', new THREE.BufferAttribute(pSeed, 1));
+const pMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uTime: { value: 0 }, uScroll: { value: 0 }, uPx: { value: DPR } },
+  vertexShader: `
+    attribute float seed; uniform float uTime; uniform float uScroll; uniform float uPx;
+    varying float vA; varying float vS;
+    void main(){
+      vec3 p = position;
+      p.y = mod(p.y + uTime*0.08*(0.3+seed) + uScroll*6.0*(0.5+seed) + 8.0, 16.0) - 8.0;
+      p.x += sin(uTime*0.3 + seed*20.0)*0.25;
+      vec4 mv = modelViewMatrix * vec4(p,1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = (2.0 + seed*4.0) * uPx * (6.0 / -mv.z);
+      vA = 0.25 + 0.75*fract(seed*7.0 + uTime*0.05); vS = seed;
+    }`,
+  fragmentShader: `
+    varying float vA; varying float vS;
+    void main(){
+      float d = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.5, 0.0, d) * vA * 0.55;
+      vec3 col = mix(vec3(0.24,0.91,1.0), vec3(0.93,0.95,1.0), step(0.6, vS));
+      if (vS > 0.93) col = vec3(1.0,0.18,0.53);
+      gl_FragColor = vec4(col, a);
+    }`,
+});
+scene.add(new THREE.Points(pGeo, pMat));
+
+// lights (speculars on top of the env)
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+const cy = new THREE.PointLight(0x3ee8ff, 14, 20); cy.position.set(-4, 1, 3); scene.add(cy);
+const mg = new THREE.PointLight(0xff2e88, 10, 20); mg.position.set(4, -2, 2); scene.add(mg);
+
+/* ---------- Post-processing ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.55, 0.92);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- Scroll choreography ---------- */
+// x / y are fractions of the visible frustum, s = scale, ex = explode, ring = ring opacity
+const KEYS = {
+  hero:        { x: .22, y: .00, s: 1.00, ex: 0,   ring: 1,   glow: 0 },
+  manifesto:   { x: -.25, y: -.02, s: .80, ex: 0,  ring: .5,  glow: 0 },
+  index:       { x: .24, y: .00, s: .95, ex: 1,   ring: 0,   glow: 1 },
+  products:    { x: .34, y: .30, s: .40, ex: 0,   ring: .4,  glow: 0 },
+  terminal:    { x: .00, y: -.75, s: .55, ex: 0,  ring: 0,   glow: 0 },
+  floodlights: { x: .00, y: -.02, s: .85, ex: .3, ring: 1,   glow: .6 },
+  compare:     { x: .36, y: -.12, s: .50, ex: 0,  ring: .4,  glow: 0 },
+  replay:      { x: -.40, y: .32, s: .34, ex: 0,  ring: .3,  glow: 0 },
+  market:      { x: .42, y: .62, s: .34, ex: 0,   ring: 0,   glow: 0 },
+  signup:      { x: .24, y: .00, s: 1.05, ex: 0,  ring: 1,   glow: .15 },
+};
+const order = Object.keys(KEYS);
+const KEY_PROPS = Object.keys(KEYS.hero);
+const target = { ...KEYS.hero };
+const cur = { ...KEYS.hero, y: -0.9, s: 0.2 };   // intro: rises from below
+let scrollProg = 0, scrollVel = 0;
+
+const { gsap, ScrollTrigger } = window;
+order.forEach((id, i) => {
+  if (i === 0) return;
+  gsap.fromTo(target, { ...KEYS[order[i - 1]] }, {
+    ...KEYS[id], ease: 'none', immediateRender: false,
+    scrollTrigger: { trigger: '#' + id, start: 'top bottom', end: 'top 15%', scrub: true },
+  });
+});
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { scrollProg = s.progress; scrollVel = s.getVelocity(); } });
+ScrollTrigger.refresh();
+
+/* ---------- Pointer ---------- */
+const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+
+/* ---------- Resize ---------- */
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+}
+addEventListener('resize', resize);
+
+/* ---------- Loop ---------- */
+const clock = new THREE.Clock();
+let spinVel = 0, extraSpin = 0, introDone = false;
+window.addEventListener('tifo:intro', () => { introDone = true; });
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  const k = 1 - Math.pow(0.0025, dt); // frame-rate independent damping
+  for (const p of KEY_PROPS) cur[p] += ((introDone ? target[p] : (p === 'y' ? -0.9 : p === 's' ? 0.2 : target[p])) - cur[p]) * k;
+
+  // frustum-relative placement
+  const vh = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+  const vw = vh * camera.aspect;
+  const mobile = camera.aspect < 0.85;
+  const baseScale = mobile ? Math.min(1.1, vw * 0.3) : 1.45;
+  root.position.x = cur.x * vw * (mobile ? 0.35 : 1) + mouse.sx * 0.15;
+  root.position.y = cur.y * vh + (mobile ? vh * 0.26 : 0) - mouse.sy * 0.1 + Math.sin(t * 0.8) * 0.05;
+  root.scale.setScalar(cur.s * baseScale);
+
+  mouse.sx += (mouse.x - mouse.sx) * k * 0.6;
+  mouse.sy += (mouse.y - mouse.sy) * k * 0.6;
+
+  // spin: idle + scroll velocity kick
+  spinVel += (scrollVel * 0.00006 - spinVel) * 0.08;
+  extraSpin += spinVel;
+  spin.rotation.y = t * 0.18 + scrollProg * Math.PI * 5 + extraSpin + mouse.sx * 0.4;
+  spin.rotation.x = 0.35 + Math.sin(t * 0.25) * 0.12 + scrollProg * Math.PI * 1.5 + mouse.sy * 0.3;
+
+  // explode panels
+  const ex = cur.ex;
+  for (const m of panels) {
+    const d = m.userData;
+    const amt = ex * d.dist + ex * Math.sin(t * 1.2 + d.phase) * 0.06;
+    m.position.copy(d.dir).multiplyScalar(amt);
+    m.setRotationFromAxisAngle(d.axis, d.rot * ex);
+  }
+  coreMat.emissiveIntensity = cur.glow * 0.7 * (0.85 + Math.sin(t * 3) * 0.15);
+  coreLight.intensity = cur.glow * 2.5;
+  core.scale.setScalar(1 - ex * 0.22);
+
+  rings.forEach((r, i) => {
+    r.rotation.z = t * (0.12 + i * 0.07) * (i % 2 ? -1 : 1);
+    r.material.opacity = r.userData.base * cur.ring;
+    r.children[0].material.transparent = true;
+    r.children[0].material.opacity = cur.ring;
+    r.scale.setScalar(1 + (1 - cur.ring) * 0.3);
+  });
+
+  pMat.uniforms.uTime.value = t;
+  pMat.uniforms.uScroll.value = scrollProg;
+  bloom.strength = 0.32 + cur.glow * 0.18;
+
+  camera.position.x = mouse.sx * 0.25;
+  camera.position.y = -mouse.sy * 0.18;
+  camera.lookAt(0, 0, 0);
+
+  composer.render();
+  requestAnimationFrame(frame);
+}
+composer.render();
+requestAnimationFrame(frame);
+window.dispatchEvent(new Event('tifo:ready'));
+window.__tifoReady = true;
+window.__tifo = { scene, root, cur, target, panels, camera };
+</script>
+</body>
+</html>
